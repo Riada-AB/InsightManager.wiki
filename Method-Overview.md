@@ -1,4 +1,3 @@
-# Method Overview
 All methods in IM that are intended to be used by you has inline documentation specifying what imputs are expected and what can be expected in return. The inline documentation can either be read directly in the library or if  if you are using Intellij you can highlight the method and press F1:
 <img src="Images/ImMethodDocumentation.png" width="600">
 
