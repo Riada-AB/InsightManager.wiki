@@ -55,7 +55,7 @@ im.updateObjectAttributes(123, Status , "Up and running")
 ```
 ### Documentation and Logs > Comments
 IM is not heavily commented, rather it has quite extensive logging and the methods have individual documentation that can be read either by looking directly in IM or if you are using Intellij you can highlight the method and press F1:
-<img src="Documentation/Images/ImMethodDocumentation.png" width="600">
+<img src="Images/ImMethodDocumentation.png" width="600">
 
 To enable all IM logs:
 ```groovy
@@ -89,7 +89,7 @@ Sometimes you might need to display an Insight object in places and ways that In
 im.renderObjectToHtml(serverObject)
 ```
 
-<img src="Documentation/Images/ImRenderObjectToHtmlDocumentation.png" width="500">
+<img src="Images/ImRenderObjectToHtmlDocumentation.png" width="500">
 
 
 
