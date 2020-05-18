@@ -1,4 +1,3 @@
-# InsightManager Setup and Upgrade
 IM is intended to be stored as a file on your JIRA server and imported as a library in to your scripts, the great benefit of this is that when you want to update IM you don't need to change all of your scripts, you just have to update the IM file on your server.
 
 
