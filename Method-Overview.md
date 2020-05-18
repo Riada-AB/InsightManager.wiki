@@ -1,9 +1,9 @@
 All methods in IM that are intended to be used by you has inline documentation specifying what imputs are expected and what can be expected in return. The inline documentation can either be read directly in the library or if  if you are using Intellij you can highlight the method and press F1:
-<img src="Images/ImMethodDocumentation.png" width="600">
+<img src="https://raw.githubusercontent.com/wiki/Riada-AB/InsightManager/Images/ImMethodDocumentation.png" width="600">
 
-You can get some additional inspiration by checking the [Examples](Examples/) and [Test scripts](/Tests/customRiadaLibraries/insightmanager/).
 
-The examples below presumes that you have [Setup](Setup.md) IM and instantiated it as im.
+
+The examples below presumes that you have [Setup](Setup-and-Upgrade.md) IM and instantiated it as im.
 
 ## Working with objects
 Remember that IM is flexible, when a method requires an insight Object as an input parameter it will accept an object key, object ID or an objectBean.
@@ -204,7 +204,7 @@ im.clearObjectAttribute(insightObjectBean, 12)
 ```
 Sometimes you might need to display an Insight object in places and ways that Insight and JIRA doesn't support out of the box, this is where IM and ScriptRunner makes a great match. With for example ScriptRunner [behaviors](https://scriptrunner.adaptavist.com/latest/jira/behaviours-overview.html?utm_source=product-help) you could use IM to display some or all of an objects attributes as a field description in a JSD portal.
   
-<img src="Images/ImRenderObjectToHtmlDocumentation.png" width="500">
+<img src="https://raw.githubusercontent.com/wiki/Riada-AB/InsightManager/Images/ImRenderObjectToHtmlDocumentation.png" width="500">
 
 ## Working with Imports
 
@@ -331,9 +331,3 @@ Insight by default fires events when you make changes to objects or create new o
 //After this, this specific instance of InsightManager (im) wont dispatch events. 
 im.dispatchEvents(false)
 ```
-<!--stackedit_data:
-eyJoaXN0b3J5IjpbOTI4NTE3MDIzLDEwODQ3OTc3NDQsLTU2MD
-Q5Mzg3OSwtNzMzNzgyOTI2LDE1NDUzMzUzODAsLTI5NjM4NTgy
-MiwxODM5Mzc0OTUyLC02NDQzMjAyOTEsMTI4OTg3NTczNiw4MD
-IxNTEwOTUsLTEyMzE0MDc3NzksMTk3MDA1MjAzMl19
--->
