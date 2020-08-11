@@ -190,6 +190,7 @@ im.clearObjectAttribute(insightObjectBean, 12)
  boolean deleteObject(def object)
 ```
 
+
 ### Render object as HTML
 
 ```groovy
@@ -205,6 +206,119 @@ im.clearObjectAttribute(insightObjectBean, 12)
 Sometimes you might need to display an Insight object in places and ways that Insight and JIRA doesn't support out of the box, this is where IM and ScriptRunner makes a great match. With for example ScriptRunner [behaviors](https://scriptrunner.adaptavist.com/latest/jira/behaviours-overview.html?utm_source=product-help) you could use IM to display some or all of an objects attributes as a field description in a JSD portal.
   
 <img src="https://raw.githubusercontent.com/wiki/Riada-AB/InsightManager/Images/ImRenderObjectToHtmlDocumentation.png" width="500">
+
+## Working with Attachments
+To simplify working with Insight Attachments IM represents them with the class SimplifiedAttachmentBean, the job of this class is to make it simpler to bridge the gap between the Insight AttachmentBean and the actual file.
+It´s important to understand that when the attachment is stored on the server it´s given a new unique name, to access the original name from a SimplifiedAttachmentBean check its originalFileName property.  
+
+### SimplifiedAttachmentBean
+```groovy
+/**  
+ * This is a class intended to simplify working with Insight AttachmentBeans
+ * Once instantiated it will give you easy access to the AttachmentBean it self as well as the related File object
+ */
+ public class SimplifiedAttachmentBean {  
+  
+  public AttachmentBean attachmentBean  
+  public Integer id  
+  public File attachmentFile  
+  public String originalFileName
+
+  ...
+  ....
+}
+
+```
+
+### Get all of the attachments belonging to an object
+```groovy
+/**  
+ * This method will retrieve all SimplifiedAttachmentBeans belonging to an object.
+ * object: key, id or objectbean  
+ * returns: ArrayList containing SimplifiedAttachmentBean  
+ * Note that the File object will have a different file name than the original file name. 
+ */
+
+ArrayList<SimplifiedAttachmentBean> getAllObjectAttachmentBeans(def object)
+ 
+```
+
+### Add attachment  to an object
+```groovy
+/**  
+ * Add an attachment to an object 
+ * object: key, id or objectbean of the object you want to attatch to  
+ * file: the file you´d like to attach  
+ * attachmentName (Optional) Specify a name for the attachment, if non is given the file name will be used
+ * attachmentComment: (Optional) a comment relevant to the attachment, note that this is not the same as an object comment  
+ * deleteSourceFile: Should the source file be deleted?  
+ * return: A SimplifiedAttachmentBean representing the new attachment  
+ */
+ SimplifiedAttachmentBean addObjectAttachment(def object, File file, String attachmentName = "", String attachmentComment = "", boolean deleteSourceFile = false) {
+ 
+```
+
+### Delete an attachment 
+```groovy
+/**  
+ * Delete an attachment 
+ * attachment: Id, AttachmentBean or SimplifiedAttachmentBean  
+ * return: true if successful  
+ */
+ boolean deleteObjectAttachment(def attachment) 
+ 
+```
+
+### Export attachments
+```groovy
+/**  
+ * This method will export the attachments of an Object 
+ * The exported files will be exported to $destinationDirectory/$objectKey/ 
+ * The attachment name will be used as filename, if this results in duplicate file names they will be renamed $atachmentName_DUPLICATE1..999
+ * object: key, id or objectbean of the object you want to export from  
+ * destinationDirectory: The output directory, a new child folder with the $objectKey will be created and the files will be put in to that folder  
+ * return: An Array with the exported File objects  
+ */
+ ArrayList<File> exportObjectAttachments(def object, String destinationDirectory)
+
+Example file outpu:
+migrateAttachments/
+	├── TAS-6590
+	│   ├── Han_Solo.jpg
+	│   ├── leia.jpg
+	│   ├── leia.jpg_DUPLICATE1
+	│   └── leia.jpg_DUPLICATE2
+	└── TAS-6591
+	    ├── leia.jpg
+	    └── palpatine.jpeg
+ 
+```
+
+### Import attachments
+```groovy
+/**  
+ * This method will import object attachments using the following steps:
+ *  1. Determine source object key based on sourceDirectoryPath sub folder name
+ *  2. Determine destination object based on matchingIQL
+ *  3. For every attachment sourceDirectoryPath/$SOURCE_OBJECT_KEY 
+ *         3.1 Determine if the destination object already has the attachment in question and skip it if ignoreDuplicates == true
+ *         3.2 Attach the file to the destination Object and add the attachment comment attachmentComment if it != ""
+ *         3.3 If deleteSourceFiles == true, the attached source file will be deleted 
+ * 
+ * sourceDirectoryPath: A folder containing one or more folders with the source objects key as name and the files to be attached in those folders. This is the structure given by exportObjectAttachments()  
+ * matchingIQL: This IQL should match a single destination object in all of Insight. It must contain the keyword SOURCE_OBJECT_KEY which will be replaced at runtime by the source objects key (based on the folder name)  
+ * attachmentComment: (Optional) A comment can be added to the attachment if wanted.  SOURCE_OBJECT_KEY may be used in the comment and will be replaced by the source objects key.  
+ * deleteSourceFiles: (Default: False) Should the imported source files be deleted?  
+ * ignoreDuplicates: Should duplicates not be imported? Duplicates are determined based on file name and SHA256 hash.  
+ * return: An Array containing the new SimplifiedAttachmentBeans  
+ */
+ ArrayList<SimplifiedAttachmentBean> importObjectAttachments(String sourceDirectoryPath, String matchingIQL = "\"Old Object key\" = SOURCE_OBJECT_KEY", String attachmentComment = "Imported from SOURCE_OBJECT_KEY", boolean deleteSourceFiles = false, boolean ignoreDuplicates = true)
+ 
+```
+The matchingIQL parameter is of great importance here as it´s used to associate an exported object folder with an object in Insight. It must match exactly one object in all of Insight. It must also contain SOURCE_OBJECT_KEY which will be replaced with the original objects key.
+
+This methods intended use case is that you have exported objects from one insight instance in to another instance and want to also migrate the objects attachments. The new objects (in the destination instance) must have a an attribute containing the original objects key.
+
 
 ## Working with Imports
 
