@@ -1,1 +1,1 @@
-<iframe src="https://github.com/Riada-AB/InsightManager/blob/master/Examples/Working%20with%20attachments.groovy">
+<iframe src="../Examples/Working%20with%20attachments.groovy">
