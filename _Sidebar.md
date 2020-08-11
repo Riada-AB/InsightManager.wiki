@@ -1,1 +1,1 @@
-* [Overview](../../wiki)
+* [Overview](../wiki)
