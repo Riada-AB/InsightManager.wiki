@@ -1,1 +1,1 @@
-* [Overview](wiki/wiki)
+* [Overview](wiki)
