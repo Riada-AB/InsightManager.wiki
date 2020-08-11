@@ -1,4 +1,4 @@
-This [example](../Examples/Workingwithattachments.groovy) shows how to:
+This [example](../Examples/Working%20with%20attachments.groovy) shows how to:
 
 1. How to get all attachments from an object:
 
