@@ -1,7 +1,7 @@
 <ul>
-  <li>Top level page
+  <li>Getting Started
     <ul>
-      <li>Sub-page</li>
+      <li>[Overview](wiki/) </li>
       <li>Sub-page two</li>
     </ul>
 </li>
