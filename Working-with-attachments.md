@@ -29,3 +29,6 @@ SimplifiedAttachmentBean newSimplifiedAttachmentBean = im.addObjectAttachment(de
 im.deleteObjectAttachment(beanToBeMoved)
 
 ```
+
+
+See the complete code [here](../blob/master/Examples/Working%20with%20attachments.groovy)
