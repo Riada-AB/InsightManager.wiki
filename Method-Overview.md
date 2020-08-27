@@ -319,6 +319,8 @@ The matchingIQL parameter is of great importance here as it´s used to associate
 
 This methods intended use case is that you have exported objects from one insight instance in to another instance and want to also migrate the objects attachments. The new objects (in the destination instance) must have a an attribute containing the original objects key.
 
+It´s recomended to run this in readOnly mode first so that you can check the logs and do a sanity check.
+
 
 ## Working with Imports
 
