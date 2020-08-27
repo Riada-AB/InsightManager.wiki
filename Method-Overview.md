@@ -34,8 +34,8 @@ A simple method for getting a single object. Great if you have the key or id alr
 The IQL method expects the ID of schema you want to query and an IQL formated just like you would put it in the interface. Remember to put attribute values inside "" if they have spaces: 
 
 ```groovy
-ArrayList<ObjectBean> employees = im.iql.(1,"Name = \"Nisse Hult\"")
-ArrayList<ObjectBean> departments = im.iql.(1, "ObjectType = Departments")
+ArrayList<ObjectBean> employees = im.iql(1,"Name = \"Nisse Hult\"")
+ArrayList<ObjectBean> departments = im.iql(1, "ObjectType = Departments")
 ```
 
 
