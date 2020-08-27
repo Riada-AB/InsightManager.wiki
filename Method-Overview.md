@@ -224,7 +224,7 @@ It´s important to understand that when the attachment is stored on the server i
   public File attachmentFile  
   public String originalFileName
 
-  ...
+  ....
   ....
 }
 
@@ -254,7 +254,7 @@ ArrayList<SimplifiedAttachmentBean> getAllObjectAttachmentBeans(def object)
  * deleteSourceFile: Should the source file be deleted?  
  * return: A SimplifiedAttachmentBean representing the new attachment  
  */
- SimplifiedAttachmentBean addObjectAttachment(def object, File file, String attachmentName = "", String attachmentComment = "", boolean deleteSourceFile = false) {
+ SimplifiedAttachmentBean addObjectAttachment(def object, File file, String attachmentName = "", String attachmentComment = "", boolean deleteSourceFile = false)
  
 ```
 
