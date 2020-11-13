@@ -27,7 +27,7 @@ Requires ScriptRunner >= 5.6.7
  3. Create the file customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy
  4. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy) to the new file and save
  5. Create the file customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy
- 6. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy) to the new file and save
+ 6. Copy the contents of [SimplifiedAttachmentBean](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy) to the new file and save
  7. Start coding!
 
 ### Using server OS access
@@ -38,7 +38,7 @@ This requires that you can log in to the JIRA servers OS and access the JIRA Hom
  3. Create the file customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy
  4. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy) to the new file and save
  5. Create the file customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy
- 6. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy) to the new file and save
+ 6. Copy the contents of [SimplifiedAttachmentBean](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy) to the new file and save
  7. Start coding!
 
 
