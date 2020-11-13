@@ -211,6 +211,15 @@ Sometimes you might need to display an Insight object in places and ways that In
 To simplify working with Insight Attachments IM represents them with the class SimplifiedAttachmentBean, the job of this class is to make it simpler to bridge the gap between the Insight AttachmentBean and the actual file.
 It´s important to understand that when the attachment is stored on the server it´s given a new unique name, to access the original name from a SimplifiedAttachmentBean check its originalFileName property.  
 
+```groovy
+/**
+ * It´s likely that you will have to add an import statement when working with SimplifiedAttachmentBean
+*/
+
+import customRiadaLibraries.insightmanager.SimplifiedAttachmentBean
+
+```
+
 ### SimplifiedAttachmentBean
 ```groovy
 /**  
