@@ -26,7 +26,9 @@ Requires ScriptRunner >= 5.6.7
  2. Create the folder structure customRiadaLibraries/insightmanager/
  3. Create the file customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy
  4. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy) to the new file and save
- 5. Start coding!
+ 5. Create the file customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy
+ 6. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy) to the new file and save
+ 7. Start coding!
 
 ### Using server OS access
 This requires that you can log in to the JIRA servers OS and access the JIRA Home folder
@@ -35,13 +37,16 @@ This requires that you can log in to the JIRA servers OS and access the JIRA Hom
  2. Create the folder structure scripts/customRiadaLibraries/insightmanager/
  3. Create the file customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy
  4. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/InsightManagerForScriptrunner.groovy) to the new file and save
- 5. Start coding!
+ 5. Create the file customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy
+ 6. Copy the contents of [InsightManagerForScriptrunner](https://github.com/Riada-AB/InsightManager/tree/master/src/customRiadaLibraries/insightmanager/SimplifiedAttachmentBean.groovy) to the new file and save
+ 7. Start coding!
 
 
 ### Verifying the setup
 After a successful setup you should be able to run this script in ScriptRunner console without any errors
 ```groovy
 import customRiadaLibraries.insightmanager.InsightManagerForScriptrunner
+import customRiadaLibraries.insightmanager.SimplifiedAttachmentBean
 
 InsightManagerForScriptrunner im = new InsightManagerForScriptrunner()
 
@@ -58,7 +63,7 @@ You can take the contents of [InsightManagerForScriptrunner](https://github.com/
 
 
 ## Upgrading IM
-Upgrading IM is a simple as replacing the contents of the file on the server which can be done with ScriptRunner "Script Editor", but due to caching in JIRAs JVM the change isn't always picked up. If you are having problems in a production environment there are a couple of things you can try.
+Upgrading IM is a simple as replacing the contents of the files on the server ($JIRA_HOME/scripts/customRiadaLibraries/insightmanager/) which can be done with ScriptRunner "Script Editor", but due to caching in JIRAs JVM the change isn't always picked up. If you are having problems in a production environment there are a couple of things you can try.
 
  1. Simply restarting JIRA is usualy a certain fix
  2. If restarting is not an option you can try making a small edit to the script not picking up the change. Any change that requires the JVM to recompile your script (not comments) will load the new version of IM.
