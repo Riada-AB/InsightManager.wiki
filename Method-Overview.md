@@ -151,8 +151,11 @@ im.updateObjectAttribute(newEmployee, "Jira User", userManager.getUserByName("ni
 im.updateObjectAttribute(newEmployee, "Responsibilities", ["Purchasing", "Hiring"])
 //Update an object based on object id, attribute id and supply a new Date() object as value
 im.updateObjectAttribute(12, 49, new Date())
+//Set value to an other objectBean using an object key
+im.updateObjectAttribute(newEmployee,"Company", "CRM-479")
 //Set value to an other objectBean
 im.updateObjectAttribute(newEmployee,"Department", departmentObjectBean)
+
 
 //Here we do all the previous changes in one go by supplying a map with all the attributes and values
 im.updateObjectAttributes(newEmployee, 
@@ -161,6 +164,7 @@ im.updateObjectAttributes(newEmployee,
 			"Jira User" : userManager.getUserByName("nisse.hult"), 
 			Responsibilities, ["Purchasing", "Hiring"],
 			49 : new Date(),
+			Company: "CRM-479",
 			"Department": departmentObjectBean
 		]
 	)
